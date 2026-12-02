@@ -36,6 +36,6 @@ public:
 	void Move(const FInputActionValue& InputActionValue);
 	
 	void CursorTrace();
-	IEnemyInterface* LastActor; // last frame's hit actor
-	IEnemyInterface* ThisActor; // this frame's hit actor
+	TObjectPtr<IEnemyInterface> LastActor; // last frame's hit actor
+	TObjectPtr<IEnemyInterface> ThisActor; // this frame's hit actor
 };

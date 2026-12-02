@@ -78,8 +78,13 @@ void AAuraPlayerController::BeginPlay()
 	
 	UEnhancedInputLocalPlayerSubsystem* Subsystem =
 		ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
-	check(Subsystem);
-	Subsystem->AddMappingContext(AuraContext, 0);
+	// 只有当当前的Player是本地玩家而不是其它客户端的玩家时，Subsystem才是有效的，才需要设置Mapping
+	// 并且为空时说明是其它玩家，不需要崩溃，所以不用Check断言
+	if (Subsystem) 
+	{
+		Subsystem->AddMappingContext(AuraContext, 0);
+	}
+	
 	
 	bShowMouseCursor = true;
 	DefaultMouseCursor = EMouseCursor::Default;
