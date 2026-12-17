@@ -7,7 +7,7 @@
 #include "AuraEffectActor.generated.h"
 
 class UGameplayEffect;
-
+ 
 UCLASS()
 class AURA_API AAuraEffectActor : public AActor
 {
