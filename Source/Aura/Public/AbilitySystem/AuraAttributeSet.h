@@ -27,6 +27,9 @@ public:
 	// 注册 Replicate 变量的地方
 	virtual void GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const override;
 	
+	virtual void PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue) override;
+	
+	
 	// 这里的作用是 当 Health修改时，通知 ReplicatedUsing所指定的那个函数执行
 	UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Health, Category = "Vital Attributes")
 	FGameplayAttributeData Health;
