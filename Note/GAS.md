@@ -683,3 +683,15 @@ const FGameplayEffectSpecHandle EffectSpecHandle  = TargetASC->MakeOutgoingSpec(
       UE_LOG(LogTemp, Log, TEXT("成功释放攻击！"));
   }
   ```
+
+
+
+### Creating Gameplay Tags in Editor
+
+>  Menu bar -> Edit -> Project Settings -> Gameplay Tags
+
+（UE5.7版本和教程中的UE5.2版本不同）点击Gameplay Tag List后面的ManageGameplayTags，然后点这个绿色+号来添加tag
+
+![image-20261224224136726](assets/CreateGameplayTagsInEditor.png)
+
+也可以直接进入项目的Config目录，对应的ini文件找到对应的标签来手动编辑
