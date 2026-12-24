@@ -695,3 +695,19 @@ const FGameplayEffectSpecHandle EffectSpecHandle  = TargetASC->MakeOutgoingSpec(
 ![image-20261224224136726](assets/CreateGameplayTagsInEditor.png)
 
 也可以直接进入项目的Config目录，对应的ini文件找到对应的标签来手动编辑
+
+
+
+### Creating Gameplay Tags From DataTable
+
+（比较推荐这种方式，方便直接在UE中修改）
+
+- 创建好DT：进入UE的资源目录，空白处右键 -> miscellaneous(杂项) -> DataTable （DT）
+
+- 添加DataTable中的Tags到项目中
+
+  - Project Settings的GameplayTags
+  - Gameplay Tag Table List 点击添加来添加一个DataTable，选择刚刚创建的DataTable
+  - 然后再点 Manage Gameplay Tags就可以发现刚刚DT中创建的Tags被成功加入了
+
+  ![image-20261224234816241](assets/CreatingGameplayTagsFromDataTable.png)
