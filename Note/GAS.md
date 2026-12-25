@@ -1,5 +1,7 @@
 # GAS
 
+> TO LIST: 阅读GAS源码
+
 ## GAS的主要部分
 
 - Player State 中容纳下面的两个
@@ -711,3 +713,35 @@ const FGameplayEffectSpecHandle EffectSpecHandle  = TargetASC->MakeOutgoingSpec(
   - 然后再点 Manage Gameplay Tags就可以发现刚刚DT中创建的Tags被成功加入了
 
   ![image-20261224234816241](assets/CreatingGameplayTagsFromDataTable.png)
+
+
+
+### Apply Gameplay Tags with Effects
+
+在GameplayEffects有Tags选项，进入一个GE中，然后找到Component，点击添加，然后下拉新添加行的菜单栏就可以找到对应的Tags对应的各种操作
+
+![image-20261225154426225](assets/ApplyGameplayTagsWithEffects.png)
+
+解释下各个操作的作用
+
+- Tags This Effect Has, 这个GE有的Tags，不会应用到别的Actor上去
+
+  ![image-20261225154857656](assets/TagsThisEffectHas.png)
+
+  - 子类可以继承父类的Tags，如果子类不想有某些tags可以在这里的Remove选项移除
+
+> 后续不过多介绍，UE里有注释
+
+- Grant Tags To Target Actor，这里设置要添加到其它Actor上的Tag，在Add中添加，编译后Combined会显示，Combined显示的是 Inherited - Removed + Added
+
+  ![image-20261225160620549](assets/GrantTagsToTargetActor.png)
+
+  - 我们以DurationEffect为例子
+    - 如果设置单个目标可以叠加多个这种效果，由于叠加只是在延长单个效果的时间（比如原来是加10秒10攻击力），而不是说同时又几个这种效果在生效，所以tag不会叠加（不会超过1）
+    - 如果设置效果不可叠加，那么多次触发Effect就相当于多次应用单独的效果，每个效果都会添加一次tag, 相当于同时存在几个这种Effect在作用（比如原来+10攻击力，现在+30，然后随着一个一个过期，逐渐变成—+20、+10、+0）（这种情况这个Tags就可以叠加到数量大于1）
+  - 在InstantEffect下设置Tag，由于效果立即生效，所以效果结束，Tag就消失，所以Instant不用添加Tag
+
+> TO LIST: 阅读GAS源码
+>
+> - OnGameplayEffectAppliedDelegate
+> - OnAnyGameplayRemovedDelegate
