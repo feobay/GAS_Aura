@@ -805,4 +805,67 @@ const FGameplayEffectSpecHandle EffectSpecHandle  = TargetASC->MakeOutgoingSpec(
   	);
   ```
 
+
+
+### UI Widget Data Table
+
+现在要创建 `Data Table` 来将数据从 `MVC` 模型的 `WidgetController` 传入到UI中
+
+- 在 `OverlayWidgetController` 中创建一个 `Row Structure` （继承自 `FTableRowBase`）来存放对应数据
+- 在UE对应位置创建 `DT` 
+- 在UI部分，Widget中，`WBP_Overlay` 的蓝图中上节已经在其对应的Controller C++父类中绑定了对应的委托，这里SetController的时候就触发了
+
+
+
+###  Retrieving Rows From Data Tables
+
+- 创建一个TableRow类型的蓝图类型，用来作为DataTable的一行来存放标签及对应的数据，这个结构体长这样
+
+  ```cpp
+  // OverlayWidgetController.h
   
+  USTRUCT(BlueprintType)
+  struct FUIWidgetRow : public FTableRowBase
+  {
+  	GENERATED_BODY()
+  	
+  	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+  	FGameplayTag MessageTag  = FGameplayTag();
+  	
+  	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+  	FText Message = FText();
+  	
+  	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+  	TSubclassOf<UAuraUserWidget> MessageWidget;
+  	
+  	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+  	UTexture2D* Image = nullptr;
+  };
+  ```
+
+- 然后在类中添加一个DataTable成员，用来在蓝图中设置对应DataTable
+
+  ```cpp
+  UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Widget Data")
+  TObjectPtr<UDataTable> MessageWidgetDataTable;
+  ```
+
+- 然后创建一个模板函数，用来通过行名（这里就是标签名），获取DataTable中的一行
+
+  > 模板函数的定义需要直接放在头文件中，因为有些编译器不支持在cpp文件中找
+
+  ```cpp
+  // .h
+  class ... {
+      template<typename T>
+  	T* GetDataTableRowByTag(UDataTable* DataTable, const FGameplayTag& Tag) const;  
+  };
+  
+  template <typename T>
+  T* UOverlayWidgetController::GetDataTableRowByTag(UDataTable* DataTable, const FGameplayTag& Tag) const
+  {
+  	return DataTable->FindRow<T>(Tag.GetTagName(),  TEXT(""));
+  }
+  ```
+
+- 然后在绑定的委托函数中 调用 上面那个获取RowData的模板函数，用来在委托函数中对数据进行操作
