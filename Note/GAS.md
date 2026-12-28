@@ -765,15 +765,44 @@ const FGameplayEffectSpecHandle EffectSpecHandle  = TargetASC->MakeOutgoingSpec(
 
 
 
-
-
 ### Get All Assets Tags
 
-> 在 `EffectApplied` 这个委托函数里进行。现在要把数据传给UI，Tags -> Widget Controller -> UI
+> 在 `EffectApplied` 这个委托函数里进行。要把数据传给UI，路径是Tags -> Widget Controller -> UI。在这里我么不
 
-要用到的新类型函数
+- 获取Tags的方式，从EffectHandle的成员函数 `GetAllAssetTags` 获取
 
-- FGameplayTagContainer存放tags，然后用EffectHandle里的GetAllAssetTags来获取
+- `FGameplayTagContainer` 存放tags
 
 
 
+### Broadcast Effect Asset Tags
+
+- 首先自定义一个广播委托签名，用 `DECLARE_MULTICAST_DELEGATE_OneParam` 宏，并创建一个广播委托
+
+  ```cpp
+  // AuraASC.h
+  DECLARE_MULTICAST_DELEGATE_OneParam(FEffectAssetTags, const FGameplayTagContainer& /*AssetTags*/);
+  
+  class ... {
+    	FEffectAssetTags EffectAssetTags;
+  };
+  ```
+
+- 然后在 `EffectApplied` 函数中调用委托来广播，就可以了
+
+  ```cpp
+  EffectAssetTags.Broadcast(TagContainer);
+  ```
+
+- 最后在任何你想接收Broadcast的地方调用 `EffectAssetTags`，这里以 `AddLambda` 为例
+
+  ```cpp
+  Cast<UAuraAbilitySystemComponent>(AbilitySystemComponent)->EffectAssetTags.AddLambda(
+  		[](const FGameplayTagContainer& AssetTags) -> void
+  		{
+  			...
+  		}
+  	);
+  ```
+
+  

@@ -13,11 +13,5 @@ void UAuraAbilitySystemComponent::EffectApplied(UAbilitySystemComponent* Ability
 {
 	FGameplayTagContainer TagContainer;
 	EffectSpec.GetAllAssetTags(TagContainer);
-	
-	for (const FGameplayTag& Tag : TagContainer)
-	{
-		// TODO: Broad the tag to the Widget Controller 
-		const FString Msg = FString::Printf(TEXT("GE Tag: %s"), *Tag.ToString());
-		GEngine->AddOnScreenDebugMessage(-1, 8.f, FColor::Blue, Msg);
-	}
+	EffectAssetTags.Broadcast(TagContainer); // 然后任何绑定到这个 EffectAssetTags 的类都会收到一个包含资产标签的类
 }
