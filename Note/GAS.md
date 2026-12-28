@@ -869,3 +869,23 @@ const FGameplayEffectSpecHandle EffectSpecHandle  = TargetASC->MakeOutgoingSpec(
   ```
 
 - 然后在绑定的委托函数中 调用 上面那个获取RowData的模板函数，用来在委托函数中对数据进行操作
+
+
+
+
+
+### Broadcasting Data Table Rows
+
+本节实现一个用来处理MessageDataRow的函数，用委托来实现
+
+- 在 `OverlayWidgetController` 中实现
+
+  ```cpp
+  UPROPERTY(BlueprintAssignable, Category="GAS|Messages")
+  FMessageWidgetRowSignature MessageWidgetRowDelegate;
+  ```
+
+- 然后在 CPP 文件里获取Tag的地方广播（Broadcast）对应Row
+
+- 最后在Widget的蓝图里绑定对应的接收这个Broadcast的地方，此处就是在
+
