@@ -762,3 +762,18 @@ const FGameplayEffectSpecHandle EffectSpecHandle  = TargetASC->MakeOutgoingSpec(
   - 这里封装的是 `InitActorInfo`
 
 这里用的是 `FGameplaySystemComponent` 
+
+
+
+
+
+### Get All Assets Tags
+
+> 在 `EffectApplied` 这个委托函数里进行。现在要把数据传给UI，Tags -> Widget Controller -> UI
+
+要用到的新类型函数
+
+- FGameplayTagContainer存放tags，然后用EffectHandle里的GetAllAssetTags来获取
+
+
+
