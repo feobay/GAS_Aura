@@ -745,3 +745,20 @@ const FGameplayEffectSpecHandle EffectSpecHandle  = TargetASC->MakeOutgoingSpec(
 >
 > - OnGameplayEffectAppliedDelegate
 > - OnAnyGameplayRemovedDelegate
+
+
+
+### Gameplay Effect Delegates
+
+- 每个角色都要绑定对应Effect Delegates，方便对其 `ASC` 和 `AS` 进行操作
+
+- 先定义好 要用来绑定的委托函数，这里是头文件 `AbilitySystemCompnent.h` 中的签名 `OnGameplayEffectAppliedDelegateToSelf` ，根据签名的定义声明对应函数。委托签名定义里有Dynamic的签名 `AddDynamic`，没有的就用 `AddUObject` 
+
+  ![image-20261228142358205](assets/DelegateSignatureDefinition.png)
+
+- 然后在 `AuraCahracter`  和 `AuraEnemy` 调用 `InitActorInfo` 的地方（定义 `avatar actor` 和 `owner actor` 的 地方）之后绑定委托函数
+
+  - 绑定是在 `ASC` 中进行的，所以我们将绑定行为封装在 `ASC` 中
+  - 这里封装的是 `InitActorInfo`
+
+这里用的是 `FGameplaySystemComponent` 
